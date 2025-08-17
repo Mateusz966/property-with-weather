@@ -1,0 +1,60 @@
+scalar AWSJSON
+
+
+enum SortDirection { ASC DESC }
+
+
+input PropertyFilter {
+  city: String
+  state: String
+  zipCode: String
+}
+
+
+type Property {
+  id: ID!
+  city: String!
+  street: String!
+  state: String!
+  zipCode: String!
+  lat: Float!
+  long: Float!
+  weatherData: AWSJSON!
+  createdAt: String!
+}
+
+
+type PropertiesConnection {
+  items: [Property!]!
+  nextToken: String
+}
+
+
+type Query {
+  properties(
+    filter: PropertyFilter
+    sortDirection: SortDirection = DESC
+    limit: Int = 20
+    nextToken: String
+  ): PropertiesConnection!
+  property(id: ID!): Property
+}
+
+
+input CreatePropertyInput {
+  city: String!
+  street: String!
+  state: String!
+  zipCode: String!
+}
+
+
+type Mutation {
+  createProperty(input: CreatePropertyInput!): Property!
+  deleteProperty(id: ID!): Boolean!
+}
+
+
+
+
+
