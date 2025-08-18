@@ -4,6 +4,7 @@ import {
   PropertyRepository,
 } from "../domain/property";
 import { WeatherService } from "../domain/weather";
+import { CreatePropertyDto } from "../validation/create-property.schema";
 
 export class PropertyService {
   constructor(
@@ -19,17 +20,12 @@ export class PropertyService {
     return this.repo.list(payload);
   }
 
-  async create(input: {
-    city: string;
-    street: string;
-    state: string;
-    zipCode: string;
-  }) {
+  async create(payload: CreatePropertyDto) {
     if (!this.weather) {
       throw new Error("Weather service is not available");
     }
 
-    const { city, state, zipCode, street } = input;
+    const { city, state, zipCode, street } = payload;
 
     const { weatherData, lat, lon } =
       await this.weather.getCurrentWeather(zipCode);
